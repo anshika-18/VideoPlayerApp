@@ -78,6 +78,7 @@ struct VideoPlayerView: View {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden(false)
         .onAppear { playVideo(currentVideo) }
         .onDisappear { player.pause() }
     }

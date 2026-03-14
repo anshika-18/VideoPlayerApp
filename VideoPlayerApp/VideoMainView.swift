@@ -21,21 +21,25 @@ struct VideoMainView: View {
     var body: some View {
         NavigationView {
             ScrollView {
-                LazyVGrid(columns: columns, spacing: 16) {
-                    ForEach(viewModel.videos) { video in
-                        NavigationLink(destination: VideoPlayerView(video: video, allVideos: viewModel.videos)) {
-                            VideoCard(video: video)
-                                .onAppear {
-                                    if video.id == viewModel.videos.last?.id {
-                                        viewModel.loadPopularVideos()
+                if viewModel.isLoading && viewModel.videos.isEmpty {
+                    SkeletonGrid()
+                } else {
+                    LazyVGrid(columns: columns, spacing: 16) {
+                        ForEach(viewModel.videos) { video in
+                            NavigationLink(destination: VideoPlayerView(video: video, allVideos: viewModel.videos)) {
+                                VideoCard(video: video)
+                                    .onAppear {
+                                        if video.id == viewModel.videos.last?.id {
+                                            viewModel.loadPopularVideos()
+                                        }
                                     }
-                                }
+                            }
                         }
                     }
+                    .padding()
                 }
-                .padding()
                 
-                if viewModel.isLoading {
+                if viewModel.isLoading && !viewModel.videos.isEmpty {
                     ProgressView()
                 }
             }
